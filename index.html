@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Controls RACI Matrix & Bank Summary</title>
+    <meta name="copyright" content="Copyright to Fincella Services Private Limited">
+    <meta name="usage-restriction" content="Exclusive use after authorisation by Fincella">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            color: #333;
+        }
+        .copyright-header {
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #ccc;
+        }
+        h1 {
+            color: #004d99;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #4CAF50; /* Green for section headers */
+            margin-top: 30px;
+            border-bottom: 1px dashed #4CAF50;
+            padding-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+            font-weight: bold;
+        }
+        .raci-header {
+            background-color: #e6f0ff; /* Light blue for RACI row */
+            color: #004d99;
+        }
+        .activity-column {
+            text-align: left;
+            width: 30%;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .table-section {
+            margin-bottom: 40px;
+        }
+
+        /* --- Custom Styles for Bank & Loan Summary (BR Statement) --- */
+        .summary-form-container {
+            margin-top: 50px;
+            padding: 20px;
+            border: 2px solid #004d99;
+            background-color: #f4f9ff;
+        }
+        .summary-form-container h3 {
+            color: #004d99;
+            text-align: center;
+            font-size: 1.5em;
+            border-bottom: 2px solid #004d99;
+            padding-bottom: 10px;
+        }
+        .form-details p {
+            margin: 5px 0;
+            font-weight: bold;
+        }
+        .form-details input[type="text"] {
+            width: 250px;
+            border: none;
+            border-bottom: 1px solid #333;
+            padding: 2px;
+            margin-left: 10px;
+        }
+        .summary-table-section h4 {
+            background-color: #004d99;
+            color: white;
+            padding: 8px;
+            margin-top: 25px;
+            border-radius: 3px;
+        }
+        .summary-table-section table {
+            width: 100%;
+            border: 1px solid #333;
+        }
+        .summary-table-section th {
+            background-color: #cce0ff;
+        }
+        input[type="number"], input[type="text"], select {
+            width: 90%;
+            padding: 3px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            text-align: right;
+        }
+        .text-input {
+            text-align: left;
+        }
+        .calculated {
+            background-color: #e0ffe0; /* Light green for calculated fields */
+            font-weight: bold;
+        }
+        .button-group {
+            margin-top: 15px;
+            text-align: center;
+        }
+        .button-group button {
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        .delete-row-btn {
+            background-color: #f44336;
+        }
+        .save-btn {
+            background-color: #007bff;
+        }
+        .indicator-comment {
+             text-align: left;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="copyright-header">
+        **Copyright to Fincella Services Private Limited**<br>
+        *Exclusive use after authorisation by Fincella*
+    </div>
+
+    <h1>🏢 Comprehensive Controls RACI Matrix</h1>
+
+    <div class="table-section">
+        <h2>A. FINANCE & ACCOUNTS CONTROLS</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th rowspan="3">Sl.No.</th>
+                    <th rowspan="3" class="activity-column">Activity</th>
+                    <th rowspan="3">Periodicity</th>
+                    <th colspan="4" class="raci-header">RACI Matrix</th>
+                    <th rowspan="3">Format / Notes</th>
+                </tr>
+                <tr class="raci-header">
+                    <th>Responsible</th>
+                    <th>Accountable</th>
+                    <th>Consulted</th>
+                    <th>Informed</th>
+                </tr>
+                <tr class="raci-header">
+                    <th>Prepared By</th>
+                    <th>Checked By</th>
+                    <th>Approved By</th>
+                    <th>To Be Received By</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td class="activity-column">Bank Reconciliation</td><td>Daily</td><td>Jr Accountant</td><td>Sr Accountant</td><td>Finance Manager</td><td>CEO, Director</td><td><a href="#bank-loan-summary">BR Statement</a></td></tr>
+                <tr><td>2</td><td class="activity-column">Cash Reconciliation & Physical Cash Count</td><td>Daily</td><td>Cashier</td><td>Jr Accountant</td><td>Finance Manager</td><td>CEO</td><td>Cash Register+Count Sheet</td></tr>
+                <tr><td>3</td><td class="activity-column">Debtors Ageing Summary (Customer Receivables)</td><td>Daily</td><td>AR Accountant</td><td>Sr Accountant</td><td>Finance Manager</td><td>CEO, Director</td><td>Ageing Report (30/60/90 days)</td></tr>
+                <tr><td>4</td><td class="activity-column">Creditors Ageing Summary</td><td>Daily</td><td>AP Accountant</td><td>Sr Accountant</td><td>Finance Manager</td><td>CEO</td><td>Statement of Payables</td></tr>
+                <tr><td>5</td><td class="activity-column">Daily Sales Register + Dispatch Summary</td><td>Daily</td><td>Sales Admin</td><td>Sales Manager</td><td>CEO</td><td>Director</td><td>Sales & Dispatch MIS</td></tr>
+                <tr><td>6</td><td class="activity-column">Daily Purchase register</td><td>Daily</td><td>Purchase Exec</td><td>Purchase Manager</td><td>Finance Manager</td><td>CEO</td><td>Purchase Register</td></tr>
+                <tr><td>7</td><td class="activity-column">Expense Vouchers & Petty Cash Summary</td><td>Weekly</td><td>Cashier</td><td>Accountant</td><td>Finance Manager</td><td>CEO</td><td>Petty Cash Sheet</td></tr>
+                <tr><td>8</td><td class="activity-column">Monthly P&L (Factory P&L + Corporate P&L)</td><td>Monthly</td><td>Finance Manager</td><td>CEO</td><td>Director</td><td>Director</td><td>Standard P&L Format</td></tr>
+                <tr><td>9</td><td class="activity-column">Budget vs Actual (Sales, Production, Expenses)</td><td>Monthly</td><td>Finance Manager</td><td>CEO</td><td>Director</td><td>Director</td><td>BvA MIS</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-section">
+        <h2>B. MANUFACTURING & OPERATIONS CONTROLS</h2>
+        <table>
+            <tbody>
+                <tr><td>10</td><td class="activity-column">Daily Production Report (DPR)</td><td>Daily</td><td>Production Supervisor</td><td>Plant Manager</td><td>Operations Head</td><td>CEO</td><td>DPR Sheet</td></tr>
+                <tr><td>11</td><td class="activity-column">Work-in-Progress (WIP) Summary</td><td>Daily</td><td>Production Supervisor, Maintenance Technician</td><td>QA</td><td>Plant Manager</td><td>CEO</td><td>WIP Tracker</td></tr>
+                <tr><td>12</td><td class="activity-column">Machine Utilization & Downtime Report</td><td>Daily</td><td>Maintenance Head</td><td>Plant Manager</td><td>CEO</td><td>Downtime Log</td></tr>
+                <tr><td>13</td><td class="activity-column">Rejection / QC Failure Report</td><td>Daily</td><td>QC Inspector</td><td>QA Head</td><td>Plant Manager</td><td>CEO</td><td>QC Report</td></tr>
+                <tr><td>14</td><td class="activity-column">Raw Material Consumption Report</td><td>Daily</td><td>Storekeeper</td><td>Store Manager</td><td>Plant Manager</td><td>CEO</td><td>RM Consumption Sheet</td></tr>
+                <tr><td>15</td><td class="activity-column">Material Inward vs Usage Summary</td><td>Weekly</td><td>Stores</td><td>Plant Manager</td><td>Finance Manager</td><td>CEO</td><td>Inward Register</td></tr>
+                <tr><td>16</td><td class="activity-column">Production Planning vs Actual Achievement</td><td>Weekly</td><td>PPC</td><td>Plant Manager</td><td>Operations Head</td><td>CEO</td><td>Plan vs Actual Chart</td></tr>
+                <tr><td>17</td><td class="activity-column">Inventory Ageing (RM, WIP, FG)</td><td>Monthly</td><td>Stores</td><td>Finance Manager</td><td>CEO</td><td>Director</td><td>Ageing Report</td></tr>
+                <tr><td>18</td><td class="activity-column">Stock Verification / Cycle Count (10% of SKUs)</td><td>Weekly</td><td>Finance + Stores</td><td>Internal Auditor</td><td>CEO</td><td>Director</td><td>Stock Count Sheets</td></tr>
+                <tr><td>19</td><td class="activity-column">Full Physical Inventory Audit</td><td>Quarterly</td><td>Internal Audit</td><td>Finance Manager</td><td>CEO</td><td>Director</td><td>Stock Audit Sheet</td></tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="table-section">
+        <h2>C. SALES & ORDER MANAGEMENT CONTROLS</h2>
+        <table>
+             <tbody>
+                <tr><td>20</td><td class="activity-column">Order Book Summary (Pending + New Orders)</td><td>Daily</td><td>Sales Admin</td><td>Sales Manager</td><td>CEO</td><td>Director</td><td></td></tr>
+                <tr><td>21</td><td class="activity-column">Dispatch Plan vs Actual Dispatch</td><td>Daily</td><td>Logistics Exec</td><td>Logistics Head</td><td>CEO</td><td>Director</td><td></td></tr>
+                <tr><td>22</td><td class="activity-column">Payment Follow-up Report</td><td>Daily</td><td>AR Team</td><td>Finance Manager</td><td>CEO</td><td>CEO</td><td></td></tr>
+                <tr><td>23</td><td class="activity-column">Customer Complaints & Service Calls</td><td>Weekly</td><td>Service Engineer</td><td>Service Manager</td><td>CEO</td><td>CEO, Director</td><td></td></tr>
+                <tr><td>24</td><td class="activity-column">Sales Target vs Achievement</td><td>Monthly</td><td>Sales Manager</td><td>CEO</td><td>Director</td><td>Director</td><td></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-section">
+        <h2>D. HUMAN RESOURCES & PAYROLL CONTROLS</h2>
+        <table>
+             <tbody>
+                <tr><td>25</td><td class="activity-column">Payroll Attendance Summary (Monthly)</td><td>Monthly</td><td>Time Officer</td><td>HR Manager</td><td>CEO</td><td>Director</td><td></td></tr>
+                <tr><td>26</td><td class="activity-column">On-Site Shift Allowance Summary</td><td>Weekly</td><td>HR Executive</td><td>HR Manager</td><td>Plant Manager</td><td>CEO</td><td></td></tr>
+                <tr><td>27</td><td class="activity-column">New Joinee & Exit Report</td><td>Monthly</td><td>HR Executive</td><td>HR Manager</td><td>CEO</td><td>Director</td><td></td></tr>
+                <tr><td>28</td><td class="activity-column">Contract Labour Attendance & Billing Check</td><td>Weekly</td><td>HR Executive</td><td>Accounts</td><td>CEO</td><td>Director</td><td></td></tr>
+                <tr><td>29</td><td class="activity-column">Employee Performance & Department Head Review</td><td>Quarterly</td><td>HR Manager</td><td>CEO</td><td>Director</td><td>Director</td><td></td></tr>
+                <tr><td>30</td><td class="activity-column">Training & Safety Compliance Report</td><td>Monthly</td><td>Safety Officer</td><td>HR Manager</td><td>Plant Manager</td><td>CEO</td><td></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-section">
+        <h2>E. COMPLIANCE & STATUTORY CONTROLS</h2>
+        <table>
+             <tbody>
+                <tr><td>31</td><td class="activity-column">GST Filing & Reconciliation</td><td>Monthly</td><td>Accountant</td><td>Sr Accountant</td><td>Finance Manager</td><td>Director</td><td></td></tr>
+                <tr><td>32</td><td class="activity-column">TDS Filing Summary</td><td>Monthly</td><td>Accountant</td><td>Sr Accountant</td><td>Finance Manager</td><td>Director</td><td></td></tr>
+                <tr><td>33</td><td class="activity-column">EPF/ESI Compliance Summary</td><td>Monthly</td><td>HR Executive</td><td>HR Manager</td><td>CEO</td><td>Director</td><td></td></tr>
+                <tr><td>34</td><td class="activity-column">Factory Act Compliance Checklist</td><td>Quarterly</td><td>Safety Officer</td><td>Plant Manager</td><td>CEO</td><td>Director</td><td></td></tr>
+                <tr><td>35</td><td class="activity-column">Internal Audit Report</td><td>Quarterly</td><td>Internal Auditor</td><td>Finance Manager</td><td>CEO</td><td>Director</td><td></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-section">
+        <h2>F. STRATEGIC & MANAGEMENT REPORTING</h2>
+        <table>
+             <tbody>
+                <tr><td>36</td><td class="activity-column">MIS Dashboard – Companywide (Sales, Prod, Finance)</td><td>Monthly</td><td>Finance Manager</td><td>CEO</td><td>Director</td><td>Director</td><td></td></tr>
+                <tr><td>37</td><td class="activity-column">Business Review Deck (B.R.)</td><td>Monthly</td><td>CEO</td><td>Director</td><td>Director</td><td>Director</td><td></td></tr>
+                <tr><td>38</td><td class="activity-column">Capital Expenditure (CAPEX) Tracker</td><td>Quarterly</td><td>Finance Manager</td><td>CEO</td><td>Director</td><td>Director</td><td></td></tr>
+                <tr><td>39</td><td class="activity-column">Vendor Performance Scorecard</td><td>Quarterly</td><td>Purchase Manager</td><td>CEO</td><td>Director</td><td>Director</td><td></td></tr>
+                <tr><td>40</td><td class="activity-column">Risk Register & Management Controls Review</td><td>Quarterly</td><td>CEO</td><td>Director</td><td>Director</td><td>Director</td><td></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="summary-form-container" id="bank-loan-summary">
+        <a href="#" style="float: right; text-decoration: none;">↑ Back to Top</a>
+        <h3>Bank & Loan Summary—Management Review (BR Statement - Editable)</h3>
+
+        <div class="form-details">
+            <p>Period: <input type="text" id="period"></p>
+            <p>Prepared By: <input type="text" id="prepared-by"></p>
+            <p>Reviewed By: <input type="text" id="reviewed-by"></p>
+        </div>
+
+        <div class="summary-table-section">
+            <h4>A. Bank Balances Summary</h4>
+            <table id="bank-balances-table">
+                <thead>
+                    <tr>
+                        <th>Bank Name</th>
+                        <th>Account Type</th>
+                        <th>Account No.</th>
+                        <th>Opening Balance (₹)</th>
+                        <th>Deposits (₹)</th>
+                        <th>Withdrawals (₹)</th>
+                        <th>Closing Balance (₹)</th>
+                        <th>Variance vs Last Review</th>
+                        <th>Remarks</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+            <div class="button-group">
+                <button onclick="addRow('bank-balances-table')">Add Bank Account</button>
+            </div>
+        </div>
+
+        <div class="summary-table-section">
+            <h4>B. Loan Position Summary</h4>
+            <table id="loan-position-table">
+                <thead>
+                    <tr>
+                        <th>Lender</th>
+                        <th>Loan Type</th>
+                        <th>Sanction Limit (₹)</th>
+                        <th>Outstanding as on Date (₹)</th>
+                        <th>Last Month Outstanding (₹)</th>
+                        <th>Change</th>
+                        <th>EMI / Interest Due (₹)</th>
+                        <th>EMI Paid (Y/N)</th>
+                        <th>Remarks</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    </tbody>
+            </table>
+            <div class="button-group">
+                <button onclick="addRow('loan-position-table')">Add Loan</button>
+            </div>
+        </div>
+
+        <div class="summary-table-section">
+            <h4>C. Key Indicators for Management</h4>
+            <table id="key-indicators-table">
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Amount / Status</th>
+                        <th class="indicator-comment">Comment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Cash & Bank Closing Balance</td>
+                        <td><input type="text" value="₹ Adequate / Tight / Critical"></td>
+                        <td><input type="text" class="text-input"></td>
+                    </tr>
+                    <tr>
+                        <td>Unutilized CC Limit</td>
+                        <td><input type="text" value="% Utilized"></td>
+                        <td><input type="text" class="text-input"></td>
+                    </tr>
+                    <tr>
+                        <td>EMI Status</td>
+                        <td><select><option>On-time</option><option>Delayed</option><option>Upcoming</option></select></td>
+                        <td><input type="text" class="text-input"></td>
+                    </tr>
+                    <tr>
+                        <td>Interest Cost (Monthly)</td>
+                        <td><select><option>% Increasing</option><option>Stable</option><option>Decreasing</option></select></td>
+                        <td><input type="text" class="text-input"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="button-group">
+                <button onclick="saveData()" class="save-btn">Save Data (Simulated)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateClosingBalance(rowId) {
+            const row = document.getElementById(rowId);
+            if (!row) return;
+
+            // Get values from input fields
+            // Use parseFloat to ensure mathematical operations work correctly
+            const openingBalance = parseFloat(row.querySelector('[data-type="opening"]').value) || 0;
+            const deposits = parseFloat(row.querySelector('[data-type="deposits"]').value) || 0;
+            const withdrawals = parseFloat(row.querySelector('[data-type="withdrawals"]').value) || 0;
+
+            // Calculate Closing Balance: Opening balance + deposits - withdrawals
+            const closingBalance = openingBalance + deposits - withdrawals;
+
+            // Update the Closing Balance field, formatted to 2 decimal places
+            row.querySelector('[data-type="closing"]').value = closingBalance.toFixed(2);
+        }
+
+        let bankRowCounter = 0;
+        function createBankRow(bankName = '', accType = '', accNo = '', openBal = 0, deposits = 0, withdrawals = 0) {
+            bankRowCounter++;
+            const rowId = `bank-row-${bankRowCounter}`;
+
+            const rowHTML = `
+                <tr id="${rowId}">
+                    <td><input type="text" class="text-input" value="${bankName}"></td>
+                    <td><input type="text" class="text-input" value="${accType}"></td>
+                    <td><input type="text" class="text-input" value="${accNo}"></td>
+                    <td><input type="number" data-type="opening" value="${openBal}" oninput="calculateClosingBalance('${rowId}')"></td>
+                    <td><input type="number" data-type="deposits" value="${deposits}" oninput="calculateClosingBalance('${rowId}')"></td>
+                    <td><input type="number" data-type="withdrawals" value="${withdrawals}" oninput="calculateClosingBalance('${rowId}')"></td>
+                    <td class="calculated"><input type="number" data-type="closing" value="0.00" readonly></td>
+                    <td><input type="text"></td>
+                    <td><input type="text" class="text-input"></td>
+                    <td><button onclick="deleteRow('${rowId}')" class="delete-row-btn">Delete</button></td>
+                </tr>
+            `;
+            return rowHTML;
+        }
+
+        let loanRowCounter = 0;
+        function createLoanRow(lender = '', loanType = '', sanction = 0, outstanding = 0, lastMonth = 0) {
+            loanRowCounter++;
+            const rowId = `loan-row-${loanRowCounter}`;
+
+            const rowHTML = `
+                <tr id="${rowId}">
+                    <td><input type="text" class="text-input" value="${lender}"></td>
+                    <td><input type="text" class="text-input" value="${loanType}"></td>
+                    <td><input type="number" value="${sanction}"></td>
+                    <td><input type="number" value="${outstanding}"></td>
+                    <td><input type="number" value="${lastMonth}"></td>
+                    <td><input type="text" value="▲ / ▼"></td>
+                    <td><input type="number" value="0"></td>
+                    <td><select><option>Yes</option><option>No</option></select></td>
+                    <td><input type="text" class="text-input"></td>
+                    <td><button onclick="deleteRow('${rowId}')" class="delete-row-btn">Delete</button></td>
+                </tr>
+            `;
+            return rowHTML;
+        }
+
+        function addRow(tableId) {
+            const tableBody = document.querySelector(`#${tableId} tbody`);
+            let newRowHTML = '';
+
+            if (tableId === 'bank-balances-table') {
+                newRowHTML = createBankRow();
+            } else if (tableId === 'loan-position-table') {
+                newRowHTML = createLoanRow();
+            }
+
+            tableBody.insertAdjacentHTML('beforeend', newRowHTML);
+            // If adding a new bank row, calculate the initial balance
+            if (tableId === 'bank-balances-table') {
+                 calculateClosingBalance(`bank-row-${bankRowCounter}`);
+            }
+        }
+
+        function deleteRow(rowId) {
+            const row = document.getElementById(rowId);
+            if (row) {
+                row.remove();
+            }
+        }
+
+        function loadInitialData() {
+            // Load initial Bank Data
+            const bankTableBody = document.querySelector('#bank-balances-table tbody');
+            bankTableBody.innerHTML = '';
+            // Note: The value for closing balance is initially 0, calculated immediately after
+            bankTableBody.insertAdjacentHTML('beforeend', createBankRow('SBI', 'Current', '1234', 10000.00, 5000.00, 2000.00));
+            bankTableBody.insertAdjacentHTML('beforeend', createBankRow('HDFC', 'CC A/c', '5678', 50000.00, 10000.00, 5000.00));
+            bankTableBody.insertAdjacentHTML('beforeend', createBankRow('ICICI', 'OD Account', '4381', 80000.00, 2000.00, 1000.00));
+            
+            // Recalculate balances for loaded data
+            for (let i = 1; i <= 3; i++) {
+                calculateClosingBalance(`bank-row-${i}`);
+            }
+
+            // Load initial Loan Data
+            const loanTableBody = document.querySelector('#loan-position-table tbody');
+            loanTableBody.innerHTML = '';
+            loanTableBody.insertAdjacentHTML('beforeend', createLoanRow('SBI', 'Cash Credit', 200000, 150000, 160000));
+            loanTableBody.insertAdjacentHTML('beforeend', createLoanRow('HDFC Bank', 'Term Loan', 500000, 300000, 305000));
+            loanTableBody.insertAdjacentHTML('beforeend', createLoanRow('NBFC', 'Machinery Loan', 800000, 600000, 600000));
+        }
+
+        // Simulating the "Save" function 
+        function saveData() {
+            alert("Data saved successfully! (Simulated)");
+            // In a real application, you would use this function to collect all form data and send it to a server.
+        }
+
+        // Initialize the table with default data on load
+        window.onload = loadInitialData;
+
+    </script>
+</body>
+</html>
